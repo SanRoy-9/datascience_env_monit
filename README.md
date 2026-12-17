@@ -1,15 +1,18 @@
 # Environmental Monitoring and Data Analysis
 
-In this you follow a set of five flux towers through the whole life of environmental data: you download their measurements, add satellite, climate and site data, clean and analyse the time series, model the fluxes, put everything into a shared database, and present what you found on a poster. Along the way you learn the tools of reproducible data science: Git and GitHub, R or Python, Quarto reports and the bwUniCluster.
+Course material for the Master's course *Environmental Monitoring and Data Analysis* (1st semester, environmental science), Chair of Sensor-based Geoinformatics, University of Freiburg. Winter semester 2026/27.
+Lab website: <https://uni-freiburg.de/enr-geosense>
+
+In this course you follow a set of five flux towers through the whole life of environmental data: you download their measurements, add satellite, climate and site data, clean and analyse the time series, model the fluxes, put everything into a shared database, and present what you found on a poster. Along the way you learn the tools of reproducible data science: Git and GitHub, R or Python, Quarto reports and the bwUniCluster.
+
+**Fridays, 8:30–12:00.** Each block has about two hours of teaching and about two hours of assignment work.
+**Teaching team:** Negin Katal, Teja Kattenborn, Markus Weiler (Blocks 6–7), Joachim Maack (Blocks 11–12).
 
 ## Contents
 
 - [Quick start](#quick-start)
 - [Course schedule](#course-schedule)
-- [Completed blocks & deliverables](#completed-blocks--deliverables)
-  - [Block 2: Git, GitHub & Remote Computing on bwUniCluster](#block-2-git-github--remote-computing-on-bwunicluster)
-  - [Block 4: FLUXNET Half-Hourly Data Acquisition & Summary](#block-4-fluxnet-half-hourly-data-acquisition--summary)
-  - [Block 5: Complementary Datasets & Compound Dry-and-Hot Event Analysis](#block-5-complementary-datasets--compound-dry-and-hot-event-analysis)
+- [Assignments and assessment](#assignments-and-assessment)
 - [What is in this repository](#what-is-in-this-repository)
 - [Getting new material every week: `upstream`](#getting-new-material-every-week-upstream)
 - [Your data](#your-data)
@@ -23,85 +26,60 @@ In this you follow a set of five flux towers through the whole life of environme
 1. **Fork** this repository on GitHub (button at the top right). The fork is your own copy.
 2. **Clone your fork** to your laptop:
    ```bash
-   git clone [https://github.com/SanRoy-9/datascience_env_monit.git](https://github.com/SanRoy-9/datascience_env_monit.git)
+   git clone https://github.com/YOUR-USER/datascience_env_monit.git
    cd datascience_env_monit
    ```
 3. **Connect it to the course repository** once, so you can get new material later:
    ```bash
-   git remote add upstream [https://github.com/negin-katal/datascience_env_monit.git](https://github.com/negin-katal/datascience_env_monit.git)
+   git remote add upstream https://github.com/negin-katal/datascience_env_monit.git
    git remote -v
    ```
-   You should see `origin` (your fork) and `upstream` (the course repository).
+   You should see `origin` (your fork) and `upstream` (this course repository).
 4. Every week: **sync**, then follow the assignment sheet in `assignments/`. Commit small, push to your fork, hand in on ILIAS.
 
-You never push to `upstream`. You work in your fork (`origin`), so your changes never touch the course material.
+You never push to this repository. You work in your fork, so your changes never touch the course material.
 
+## Course schedule
 
-## Completed blocks & deliverables
+| Block | Date | Topic | Lead | Material |
+| --- | --- | --- | --- | --- |
+| 1 | 23 Oct 2026 | Introduction, R and VS Code: the course, your tower sets, a working setup and a first reproducible figure | Negin Katal | ILIAS |
+| 2 | 30 Oct 2026 | Git/GitHub and remote computing: your project becomes a Git repository; run code on bwUniCluster over SSH | Negin Katal| [Assignment](assignments/block-2-git-github-cluster.md), [SSH guide](https://negin-katal.github.io/datascience_env_monit/ssh-connection/) |
+| 3 | 6 Nov 2026 | Excursion to ECOSENSE: flux towers and sensors in the field | Negin Katal | ILIAS (meeting point) |
+| 4 | 13 Nov 2026 | Data acquisition I: download your towers' flux data, read documentation and quality flags, import cleanly | Negin Katal| [Assignment](assignments/block-4-flux-data-summary.md), `scripts/get_my_towers` |
+| 5 | 20 Nov 2026 | Data acquisition II: add climate, soil, plant, extreme-event, biodiversity and satellite data and merge them | Negin Katal| [Assignment](assignments/block-5-complementary-data.md), [`scripts/block5/`](scripts/block5/) |
+| 6 | 27 Nov 2026 | Extreme values and time-series analysis: droughts, heat waves, decomposing time series | Markus Weiler | follows |
+| 7 | 4 Dec 2026 | Outliers and data quality: detect outliers, check plausibility, document every cleaning step | Markus Weiler | follows |
+| 8 | 11 Dec 2026 | Modelling I: empirical models and prediction of flux time series | Teja Kattenborn and Negin Katal| follows |
+| 9 | 18 Dec 2026 | Modelling II: validation, uncertainty and transfer to other towers | Teja Kattenborn and Negin Katal | follows |
+| – | 25 Dec 2026, 1 Jan 2027 | Winter break | | |
+| 10 | 8 Jan 2027 | Modelling III: interpretation and links to ecosystem functional properties | Teja Kattenborn and Negin Katal | follows |
+| – | 15 Jan 2027 | Independent work on your tower set (no lecture, support as agreed) | | |
+| 11 | 22 Jan 2027 | Databases I: structure, validation and ingestion of the course data | Joachim  Maack| follows |
+| 12 | 29 Jan 2027 | Databases II: queries and integrated analysis of all towers | Joachim Maack| follows |
+| 13 | 5 Feb 2027 | Independent project completion: finish your report and poster (no lecture, support as agreed) | | |
+| 14 | 12 Feb 2027 | Poster presentations and discussion across towers | Teaching team | |
 
-### Block 2: Git, GitHub & Remote Computing on bwUniCluster
+Slides are on ILIAS (folder *Slides*). Dates and rooms are announced on ILIAS; ILIAS is always right if this table and ILIAS disagree.
 
-- **What was done:** Configured this repository as a forked Git workflow (`origin` → `SanRoy-9`, `upstream` → `negin-katal`) with `.gitignore` rules excluding raw/large datasets. Set up key-based SSH access to the Karlsruhe Institute of Technology `bwUniCluster` (`uc3.scc.kit.edu`), submitted and monitored Slurm batch compute jobs, and documented high-performance workspace directories and expiration dates.
-- **Outputs:**
-  - Cluster execution & Slurm scripts: `scripts/cluster_hello.py` and `jobs/`
-  - Workspace storage documentation: [`docs/STORAGE.md`](docs/STORAGE.md)
-- **Key outcomes:** Verified end-to-end version control syncing between `upstream` and `origin`, and confirmed non-interactive batch job scheduling and workspace storage management on `bwUniCluster`.
+## Assignments and assessment
 
----
+**Weekly assignments.** Most blocks end with an assignment sheet in [`assignments/`](assignments/). You start it in class and finish it before the next block. The usual hand-in on ILIAS is:
 
-### Block 4: FLUXNET Half-Hourly Data Acquisition & Summary
-
-- **What was done:** Downloaded ONEFlux `v1.3_r1` eddy-covariance archives (`_FLUXMET_HH_` and `_FLUXMET_DD_`) via the FLUXNET Shuttle (`scripts/get_my_towers.py --student 22`, snapshot `fluxnet_shuttle_snapshot_20261116T075027.csv`) for Student 22's five towers:
-  - `AU-How` — Howard Springs, Australia (`WSA`, woody savanna, 2002–2025)
-  - `BE-Lon` — Lonzee, Belgium (`CRO`, cropland, 2004–2024)
-  - `ID-PaD` — Palangkaraya Drained Forest, Indonesia (`EBF`, evergreen broadleaf forest, 2001–2017)
-  - `NL-Vkp` — Veenkampen, Netherlands (`GRA`, grassland, 2014–2025)
-  - `US-Vcm` — Valles Caldera Mixed Conifer, USA (`ENF`, evergreen needleleaf forest, 2007–2025)
-  Parsed half-hourly series with `scripts/read_flux.py` (`-9999` → `NaN`, local standard timestamps), evaluated `NEE_VUT_REF_QC` data coverage, aggregated half-hourly carbon fluxes to daily units ($\text{g C m}^{-2}\text{ d}^{-1}$) validated against `FLUXMET_DD`, compared hemisphere-aware seasonal diurnal cycles of $\text{NEE}$ and latent heat flux ($\text{LE}$), and assessed surface energy-balance closure at `AU-How`.
-- **Outputs:**
-  - **Report & Notebook:** [`reports/W04_sr651_tower_data.html`](reports/W04_sr651_tower_data.html) and [`reports/block4_summary.ipynb`](reports/block4_summary.ipynb)
-  - **Figures (`outputs/figures/`):**
-    - [`c1_site_locations_map.png`](outputs/figures/c1_site_locations_map.png) — Global map of the five flux towers
-    - [`c2_nee_data_coverage.png`](outputs/figures/c2_nee_data_coverage.png) — Annual share of measured half-hourly $\text{NEE}$ (`QC == 0`)
-    - [`c4_daily_carbon_flux_timeseries.png`](outputs/figures/c4_daily_carbon_flux_timeseries.png) — Daily $\text{GPP}$, $\text{RECO}$, and $\text{NEE}$ time series
-    - [`c5_seasonal_diurnal_cycles.png`](outputs/figures/c5_seasonal_diurnal_cycles.png) — Hemisphere-adjusted seasonal diurnal cycles of $\text{NEE}$ and $\text{LE}$
-    - [`c6_au_how_energy_balance_closure.png`](outputs/figures/c6_au_how_energy_balance_closure.png) — Measured half-hourly energy-balance closure at `AU-How`
-  - **Tables (`outputs/tables/`):** [`c1_site_overview.csv`](outputs/tables/c1_site_overview.csv), [`c2_nee_coverage_by_year.csv`](outputs/tables/c2_nee_coverage_by_year.csv), [`c3_summary_stats_all_sites.csv`](outputs/tables/c3_summary_stats_all_sites.csv) (plus per-site `c3_summary_stats_<SITE>.csv`), and [`c4_us_vcm_fluxmet_dd_validation.csv`](outputs/tables/c4_us_vcm_fluxmet_dd_validation.csv)
-- **Key findings:**
-  - **Net carbon balance:** Tropical savanna `AU-How` exhibits the strongest annual net uptake (`−730.1 g C m⁻² yr⁻¹`), followed by cropland `BE-Lon` (`−347.1`), peatland `ID-PaD` (`−236.8`), subalpine conifer `US-Vcm` (`−96.9`), and wet grassland `NL-Vkp` (`−47.3`, nearly carbon-neutral despite high $\text{GPP} = 1,820.5\text{ g C m}^{-2}\text{ yr}^{-1}$).
-  - **Seasonality & data gaps:** `BE-Lon` shows the widest seasonal $\text{NEE}$ amplitude (`6.24 µmol CO₂ m⁻² s⁻¹`), while `ID-PaD` has the lowest measured $\text{NEE}$ coverage (`19.4%`) and lacks nighttime-partitioned `GPP_NT_VUT_REF` and `RECO_NT_VUT_REF` (`100%` `-9999` in `v1.3_r1`).
-  - **Energy closure:** At `AU-How`, measured turbulent fluxes (`H + LE`) against available energy (`NETRAD − G`) yield an OLS slope of `0.819` ($R^2 = 0.887$, $n = 254,495$).
-
----
-
-### Block 5: Complementary Datasets & Compound Dry-and-Hot Event Analysis
-
-- **What was done:** Tested whether compound dry-and-hot (Dheed) extreme events weaken ecosystem carbon uptake across the five towers and whether carbon sink loss scales with root-zone soil moisture deficits (`swvl3`). Merged daily FLUXNET records (`FLUXMET_DD`, filtered to `NEE_VUT_REF_QC >= 0.50`) with:
-  1. **ERA5-Land hourly time series** (`0.1°`, `2001–2025`, downloaded via [`scripts/block5/01_era5land.py`](scripts/block5/01_era5land.py) with `YEARS_BACK = 25` and `volumetric_soil_water_level_1..3` aggregated to daily means), and
-  2. **Dheed compound extreme database** (`0.25°`, `1950–2023`, exact tower grid-cell labels extracted from Zarr `LabelCube` via [`scripts/block5/03_dheed.py`](scripts/block5/03_dheed.py)).
-  Merged datasets in [`scripts/block5/09_merge.py`](scripts/block5/09_merge.py) (`33,969` tower-days), computed same-DOY ($\pm 15\text{ day}$) non-event anomalies across `2001–2023` in [`scripts/block5/10_prepare_q3.py`](scripts/block5/10_prepare_q3.py), and performed event- and tower-level hypothesis tests and OLS regressions in [`scripts/block5/11_analyze_q3.py`](scripts/block5/11_analyze_q3.py).
-- **Outputs:**
-  - **Report & Notebook:** [`reports/block5_question.html`](reports/block5_question.html) and [`reports/block5_question.ipynb`](reports/block5_question.ipynb)
-  - **Figures (`outputs/figures/`):**
-    - [`fig1_datasets_overview.png`](outputs/figures/fig1_datasets_overview.png) — ERA5-Land topsoil (`swvl1`) and root-zone (`swvl3`) soil moisture during normal vs. Dheed days and event timeline (`2001–2023`)
-    - [`fig2_q3_flux_response.png`](outputs/figures/fig2_q3_flux_response.png) — Event- and tower-level $\Delta\text{NEE}$ vs. $\Delta\text{GPP}$ and cross-tower OLS regression against root-zone soil moisture anomaly ($\Delta\text{swvl3}$)
-  - **Table (`outputs/tables/`):** [`table1_datasets_overview.csv`](outputs/tables/table1_datasets_overview.csv)
-- **Key findings:**
-  - **Soil moisture drawdown:** Across `2001–2023`, **22 unique Dheed events** (`122` total event days; `19` events and `86` days with $\text{QC} \ge 0.50$) reduced mean topsoil moisture (`swvl1`, 0–7 cm) by $0.11\text{ to }0.24\text{ m}^3\text{ m}^{-3}$ and root-zone moisture (`swvl3`, 28–100 cm) by $0.04\text{ to }0.14\text{ m}^3\text{ m}^{-3}$ at every tower.
-  - **Carbon sink weakening:** Every tower shifted toward positive $\Delta\text{NEE}$ anomalies during Dheed events, yielding a cross-tower mean of **$\Delta\text{NEE} = +1.22 \pm 1.27\text{ g C m}^{-2}\text{ d}^{-1}$** ($n = 5$ towers; one-sample $t = 2.15$, $p = 0.098$) and mean photosynthetic suppression of **$\Delta\text{GPP} = -1.77\text{ g C m}^{-2}\text{ d}^{-1}$** ($n = 4$ towers with partitioned GPP).
-  - **Soil moisture sensitivity:** Cross-tower OLS regression of $\Delta\text{NEE}$ on $\Delta\text{swvl3}$ yielded a slope of $-14.82\text{ g C m}^{-2}\text{ d}^{-1}\text{ per m}^3\text{ m}^{-3}$ ($r = -0.32$, $p = 0.603$, $n = 5$ towers), demonstrating that biome traits (such as groundwater access at peatland `ID-PaD` vs. rainfed cropping at `BE-Lon`) and scale mismatch between tower footprints (~$100\text{ m}$–$1\text{ km}$) and reanalysis grids ($9$–$28\text{ km}$) strongly mediate drought sensitivity.
-
+1. the rendered report (HTML) or the result the sheet asks for, and
+2. the link to your fork on GitHub with the source (`.qmd`, `.Rmd`, `.ipynb`, scripts).
 
 Each sheet has a time plan, *Check:* boxes after every step, a hand-in checklist and a troubleshooting table.
 
-| Block | Assignment | Due | Status & Hand-In Deliverables |
-| --- | --- | --- | --- |
-| 2 | [Git, GitHub and your first cluster job](assignments/block-2-git-github-cluster.md) | before Block 3 | Completed (`scripts/cluster_hello.py`, `jobs/`, [`docs/STORAGE.md`](docs/STORAGE.md)) |
-| 4 | [Download your towers and write a data summary](assignments/block-4-flux-data-summary.md) | before Block 5 | Completed ([`reports/W04_sr651_tower_data.html`](reports/W04_sr651_tower_data.html), [`reports/block4_summary.ipynb`](reports/block4_summary.ipynb)) |
-| 5 | [Test one question with your towers and two more datasets](assignments/block-5-complementary-data.md) | before Block 6 | Completed ([`reports/block5_question.html`](reports/block5_question.html), [`reports/block5_question.ipynb`](reports/block5_question.ipynb)) |
+| Block | Assignment | Due |
+| --- | --- | --- |
+| 2 | [Git, GitHub and your first cluster job](assignments/block-2-git-github-cluster.md) | before Block 3 |
+| 4 | [Download your towers and write a data summary](assignments/block-4-flux-data-summary.md) | before Block 5 |
+| 5 | [Test one question with your towers and two more datasets](assignments/block-5-complementary-data.md) | before Block 6 |
 
-New sheets are added here as the updated.
+New sheets are added here as the course goes on.
 
+**Assessment.** The examination (Prüfungsleistung) is **one written report** in the middle of semester (after block 7) and a **poster presentation** in Block 14. Both build on the work you do on your towers during the semester, so the weekly assignments are your building blocks: keep them tidy and reproducible.
 
 ## What is in this repository
 
@@ -112,35 +90,33 @@ datascience_env_monit/
 ├── scripts/               scripts used in the assignments (R and Python twins)
 │   ├── cluster_hello.*        Block 2: first job on bwUniCluster
 │   ├── get_my_towers.*        Block 4: download your five towers with the FLUXNET Shuttle
-│   ├── read_flux.py           Block 4: helper to parse half-hourly FLUXNET archives
-│   └── block5/                Block 5: ERA5-Land, Dheed, merge & Q3 analysis scripts
+│   └── block5/                Block 5: ERA5-Land, WorldClim, Dheed, SoilGrids, PlantTraits,
+│                              deadtrees.earth, iNaturalist, MODIS NDVI/EVI, merge (see its README)
 ├── jobs/                  Slurm job scripts for bwUniCluster
-├── docs/                  templates and notes, e.g. STORAGE_TEMPLATE.md, STORAGE.md
-├── reports/               Jupyter notebooks and rendered HTML reports (Blocks 4 & 5)
-├── outputs/               exported figures (PNG) and summary tables (CSV)
+├── docs/                  templates and notes, e.g. STORAGE_TEMPLATE.md
 ├── ssh-connection/        SSH guide for bwUniCluster (also online, see below)
 ├── flux4student/          FLUXNET site explorer and weekly data of all course towers (also online)
 └── LICENSE
 ```
 
-**Folders maintained in this fork:**
+**Folders you create in your fork** (they are not in the course repository):
 
-| Folder / File | What goes in | In Git? |
+| Folder | What goes in | In Git? |
 | --- | --- | --- |
 | `data/raw/` | Original downloads, untouched (FLUXNET zips, snapshot) | **no** |
-| `data/external/` | Block 5 datasets, one subfolder per dataset (`era5land/`, `dheed/`) | **no** |
-| `data/processed/` | Merged and quality-filtered tables built from raw/external data | **no** |
-| `reports/` | Jupyter notebooks and rendered HTML reports (`block4_summary.ipynb`, `W04_sr651_tower_data.html`, `block5_question.ipynb`, `block5_question.html`) | **yes** |
-| `outputs/` | Exported figures (`outputs/figures/`) and CSV summary tables (`outputs/tables/`) | **yes** |
-| `docs/STORAGE.md` | Where your data and results live, and when they expire | **yes** |
+| `data/external/` | Block 5 datasets, one subfolder per dataset | **no** |
+| `data/processed/` | Tables you make from the raw data | **no** |
+| `reports/` | Your Quarto reports or notebooks (`.qmd`, `.ipynb`) | yes |
+| `docs/STORAGE.md` | Where your data and results live, and when they expire | yes |
 
+Run all scripts from the top folder of your project (the one that contains `data/` and `scripts/`).
 
 ## Getting new material every week: `upstream`
 
-Tis fork is a copy of the course repository *from the day you forked it*. New material (assignment sheets, scripts) does **not** appear in your fork by itself, and `git pull` alone only talks to your fork (`origin`). You bring new material from the course repository (`upstream`):
+Your fork is a copy of the course repository *from the day you forked it*. New material (assignment sheets, scripts) does **not** appear in your fork by itself, and `git pull` alone only talks to your fork (`origin`). You bring new material from the course repository (`upstream`):
 
 ```
-negin-katal/datascience_env_monit  (upstream)  ──pull──▶  your laptop  ──push──▶  SanRoy-9/datascience_env_monit  (origin)
+negin-katal/datascience_env_monit  (upstream)  ──pull──▶  your laptop  ──push──▶  YOUR-USER/datascience_env_monit  (origin)
 ```
 
 **Once:** add `upstream` (step 3 of the [quick start](#quick-start)). `git remote add` says `remote upstream already exists`? Then you have done it already.
@@ -157,7 +133,7 @@ git push                              # send it on to your fork on GitHub
 - Always name the branch (`main`) and keep `--no-rebase`: your fork has your own commits, so Git must merge.
 - If Git opens an editor for the merge message, keep the text, save and close (in vim: `:wq` and Enter).
 
-**If Git reports a conflict in `README.md`:** you customized the README in your fork, and the course README changes too. Keep your own:
+**If Git reports a conflict in `README.md`:** you replaced the README with your own in Block 2, and this course README changes too. Keep your own:
 
 ```bash
 git checkout --ours README.md
@@ -172,7 +148,7 @@ For a conflict in any other file: open it, decide which lines to keep, delete th
 
 ## Your data
 
-- **Data never go into Git.** `data/` is listed in `.gitignore` (Block 4, Part A2). Git is for code and reports; data come from their original source, which your scripts and reports document.
+- **Data never go into Git.** Add `data/` to your `.gitignore` (Block 4, Part A2). Git is for code and reports; data come from their original source, which your scripts and your report document.
 - **Course files** that are not in this repository, such as `tower_sets_block4.csv` (your five towers), are on ILIAS in the folder *DATA*.
 - **On bwUniCluster**, keep data and results in your workspace (`envmon`), not in your home folder, and note when it expires in `docs/STORAGE.md`. Workspaces are deleted after they expire.
 - **Shared course data.** After Block 5 the course collects everyone's data in a shared cloud folder for the database blocks (11–12). Instructions follow on ILIAS.
@@ -195,7 +171,7 @@ R and Python packages are listed at the top of each script and in [`scripts/bloc
 
 - **flux4student explorer:** map, data availability and weekly time series of all course towers: <https://negin-katal.github.io/datascience_env_monit/flux4student/>
 - **SSH connection guide for bwUniCluster:** <https://negin-katal.github.io/datascience_env_monit/ssh-connection/>
-- **Climate data viewer:** <https://negin-katal.github.io/datascience_env_monit/climate-data-viewer/>
+- **Climate data viewer** <https://negin-katal.github.io/datascience_env_monit/climate-data-viewer/>
 
 ## Help
 
@@ -207,6 +183,4 @@ R and Python packages are listed at the top of each script and in [`scripts/bloc
 
 Course material: see [LICENSE](LICENSE).
 
-- **FLUXNET2015 / ONEFlux (`v1.3_r1`):** The FLUXNET data in `flux4student/` and `data/raw/` are CC-BY-4.0 with citation requirements per site; see [`flux4student/README.md`](flux4student/README.md) and the site citations in `reports/`. When using flux data, cite each site's data product, Pastorello et al. (2020), *Scientific Data* 7, 225, <https://doi.org/10.1038/s41597-020-0534-3>, and include the FLUXNET acknowledgement.
-- **ERA5-Land (`reanalysis-era5-land-timeseries`):** Muñoz-Sabater et al. (2021), *Earth System Science Data*, 13, 4349–4383, <https://doi.org/10.5194/essd-13-4349-2021>. Contains modified Copernicus Climate Change Service information (2026).
-- **Dheed (`LabelCube` & `EventStats`):** Weynants et al. (2025), *Earth System Science Data*, 17, 6621, <https://doi.org/10.5194/essd-17-6621-2025>; Zenodo dataset: <https://doi.org/10.5281/zenodo.14884254>.
+The FLUXNET data in `flux4student/` are CC-BY-4.0 with citation requirements per site; see [`flux4student/README.md`](flux4student/README.md). When you use flux data, cite each site's data product, Pastorello et al. (2020), *Scientific Data* 7, 225, <https://doi.org/10.1038/s41597-020-0534-3>, and include the FLUXNET acknowledgement given there. The Block 5 datasets each have their own citation, listed in the header of every script.
